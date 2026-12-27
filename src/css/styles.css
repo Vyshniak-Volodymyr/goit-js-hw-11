@@ -6,5 +6,164 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  color: #2e2f42;
+  font:
+    16px/1.5 Montserrat,
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 36px 16px;
+}
+
+.form {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.form input,
+.form button {
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 8px 16px;
+}
+
+.form input {
+  width: 272px;
+  min-width: 0;
+  padding-block: 7px;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  color: inherit;
+}
+
+.form input::placeholder {
+  color: #808080;
+}
+
+.form input:hover {
+  border-color: #000;
+}
+
+.form input:focus {
+  border-color: #4e75ff;
+  outline: 1px solid #4e75ff;
+}
+
+.form button {
+  border: none;
+  border-radius: 8px;
+  background-color: #4e75ff;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+
+.form button:hover,
+.form button:focus-visible {
+  background-color: #6c8cff;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.gallery > li {
+  min-width: 0;
+  border: 1px solid #808080;
+}
+
+.gallery a,
+.gallery img {
+  display: block;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 360 / 152;
+  object-fit: cover;
+}
+
+.gallery .info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 4px;
+  padding: 4px;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 2;
+}
+
+.info p {
+  margin: 0;
+}
+
+.info :is(b, strong) {
+  display: block;
+  line-height: 1.33;
+  font-weight: 600;
+}
+
+/* Adapted from vineethtrv/css-loader, Bubble 01 (MIT, © 2021 CSS Loaders). */
+.loader {
+  display: none;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 24px;
+}
+
+.loader.is-visible {
+  display: block;
+  animation: zeroRotation 1s linear infinite alternate;
+}
+
+.loader::before,
+.loader::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #4e75ff;
+}
+
+.loader::after {
+  left: 0;
+  transform: translate(-50%, 50%);
+}
+
+.loader::before {
+  right: 0;
+  transform: translate(50%, 100%);
+}
+
+@keyframes zeroRotation {
+  from {
+    transform: scale(1) rotate(0deg);
+  }
+  to {
+    transform: scale(0) rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader.is-visible {
+    animation: none;
+  }
 }
