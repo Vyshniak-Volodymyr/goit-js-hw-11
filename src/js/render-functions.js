@@ -3,7 +3,7 @@ import 'glightbox/dist/css/glightbox.min.css';
 
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
-const lightbox = GLightbox({ selector: '.gallery .glightbox' });
+const lightbox = GLightbox({ selector: '.gallery .glightbox', loop: true });
 
 // Помилки завантаження зображень не спливають, тому слухаємо їх у фазі захоплення.
 document.addEventListener('error', retryImage, true);
@@ -32,6 +32,7 @@ function createCard(image) {
   const link = document.createElement('a');
   link.className = 'glightbox';
   link.href = image.largeImageURL;
+  link.setAttribute('data-description', image.tags);
 
   const thumbnail = document.createElement('img');
   thumbnail.src = image.webformatURL;
